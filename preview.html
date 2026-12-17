@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LDCW6113 Assignment 1 &middot; Project Website</title>
+  <meta name="description" content="Online project report for LDCW6113 Assignment 1, Theme 4: Empowering People.">
+  <style>
+/* LDCW6113 Assignment 1 - styles
+   Accessible by design: high contrast, large readable text, clear focus rings,
+   works from small phones up to wide desktops. */
+
+:root {
+  --ink: #14211c;
+  --ink-soft: #3f5249;
+  --paper: #f6f4ee;
+  --card: #ffffff;
+  --line: #d5ded8;
+  --brand: #0b5548;
+  --brand-dark: #073c33;
+  --brand-tint: #e3efe9;
+  --accent: #8a3b00;
+  --accent-tint: #fdeedb;
+  --missing-bg: #fff1c2;
+  --missing-ink: #5a3b00;
+  --focus: #b45309;
+  --radius: 14px;
+  --wrap: 1080px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--brand);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--brand-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0 0 0.5em;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+}
+
+h2 {
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin-top: 1.1em;
+  color: var(--brand-dark);
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+.wrap {
+  width: min(100% - 2rem, var(--wrap));
+  margin-inline: auto;
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.65rem 1rem;
+  background: var(--brand-dark);
+  color: #fff;
+  border-radius: 0 0 8px 8px;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 0;
+  color: #fff;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--brand-dark);
+  color: #fff;
+  border-bottom: 4px solid var(--brand);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.9rem 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: #fff;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--brand-dark);
+  font-weight: 800;
+  font-size: 1.25rem;
+  flex: none;
+}
+
+.brand-text {
+  display: grid;
+  line-height: 1.25;
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.brand-sub {
+  font-size: 0.82rem;
+  color: #cfe3da;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  color: #eaf3ee;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.nav-list a:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.nav-list a[aria-current="page"] {
+  background: #fff;
+  color: var(--brand-dark);
+}
+
+/* ---------- Main ---------- */
+main {
+  padding: 2rem 0 3.5rem;
+}
+
+main:focus {
+  outline: none;
+}
+
+.status {
+  padding: 1rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.status.error {
+  border-color: #b3261e;
+  color: #7a1a14;
+  background: #fdecea;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.4rem, 4vw, 2.75rem);
+  margin-bottom: 2rem;
+  border-left: 6px solid var(--brand);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.3rem 0.7rem;
+  background: var(--brand-tint);
+  color: var(--brand-dark);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.hero-title {
+  margin-bottom: 0.4em;
+  overflow-wrap: anywhere;
+}
+
+.lede {
+  font-size: 1.12rem;
+  color: var(--ink-soft);
+  max-width: 65ch;
+  margin-bottom: 0;
+}
+
+/* ---------- Blocks ---------- */
+.block {
+  margin-bottom: 2.25rem;
+}
+
+/* ---------- Cards ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.9rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-card a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.link-card a:hover {
+  border-color: var(--brand);
+  box-shadow: 0 6px 18px rgba(11, 85, 72, 0.12);
+  transform: translateY(-2px);
+  color: var(--ink);
+}
+
+.num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--brand-tint);
+  color: var(--brand-dark);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.num.small {
+  display: inline-grid;
+  width: 1.6rem;
+  height: 1.6rem;
+  font-size: 0.8rem;
+  vertical-align: middle;
+  margin-right: 0.35rem;
+}
+
+/* ---------- Page head ---------- */
+.page-head {
+  margin-bottom: 1.5rem;
+}
+
+.page-head p {
+  color: var(--ink-soft);
+  max-width: 65ch;
+  margin-bottom: 0;
+}
+
+/* ---------- Table of contents ---------- */
+.toc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.toc-title {
+  font-size: 1rem;
+  margin-bottom: 0.6rem;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.toc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.35rem 1rem;
+}
+
+.toc-list a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.25rem 0;
+}
+
+.toc-list a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Sections ---------- */
+.section-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  margin-bottom: 1.25rem;
+  scroll-margin-top: 1rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-head h2 {
+  margin: 0;
+}
+
+.section-body p:last-child {
+  margin-bottom: 0;
+}
+
+.final-direction {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  border-left: 6px solid var(--accent);
+}
+
+/* ---------- Section pager and breadcrumb ---------- */
+.crumbs {
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.crumbs a {
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  text-decoration: underline;
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.pager-link {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.9rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.pager-link:hover {
+  border-color: var(--brand);
+}
+
+.pager-link[rel="next"] {
+  text-align: right;
+}
+
+.pager-dir {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.pager-title {
+  font-weight: 600;
+}
+
+.page-head h1 + * {
+  margin-top: 0;
+}
+
+@media (max-width: 560px) {
+  .pager {
+    grid-template-columns: 1fr;
+  }
+
+  .pager-link[rel="next"] {
+    text-align: left;
+  }
+}
+
+/* ---------- Missing-content markers (visible on purpose) ---------- */
+.missing {
+  display: inline;
+  background: var(--missing-bg);
+  color: var(--missing-ink);
+  border-radius: 4px;
+  padding: 0.05em 0.3em;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Team ---------- */
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.member-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.member-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--brand-tint);
+}
+
+.member-body {
+  padding: 1.1rem 1.25rem 1.35rem;
+}
+
+.member-body h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.25em;
+  overflow-wrap: anywhere;
+}
+
+.member-body h3 {
+  margin-top: 1em;
+  margin-bottom: 0.25em;
+}
+
+.member-body p {
+  margin-bottom: 0.5em;
+}
+
+.meta {
+  color: var(--ink-soft);
+  margin-bottom: 0.25em;
+}
+
+.label {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ---------- Sources table ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.sources-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.97rem;
+}
+
+.sources-table th,
+.sources-table td {
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.sources-table th {
+  background: var(--brand-tint);
+  color: var(--brand-dark);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sources-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--brand-dark);
+  color: #cfe3da;
+  padding: 1.5rem 0;
+  font-size: 0.92rem;
+}
+
+.site-footer p {
+  margin: 0 0 0.35em;
+}
+
+.site-footer p:last-child {
+  margin-bottom: 0;
+}
+
+.site-footer a {
+  color: #fff;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .header-inner {
+    padding: 0.75rem 0;
+  }
+
+  .nav-list a {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.9rem;
+  }
+
+  /* Stack table rows into readable cards on phones */
+  .table-wrap {
+    border: none;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .sources-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .sources-table,
+  .sources-table tbody,
+  .sources-table tr,
+  .sources-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .sources-table tr {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .sources-table td {
+    border: none;
+    padding: 0.3rem 0;
+  }
+
+  .sources-table td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: var(--brand-dark);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#/">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span class="brand-text">
+          <span class="brand-title" id="site-title">LDCW6113 Assignment 1</span>
+          <span class="brand-sub">Theme 4 &middot; Empowering People</span>
+        </span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list" id="nav-list">
+          <li><a href="#/" data-route="/">Home</a></li>
+          <li><a href="#/findings" data-route="/findings">Findings</a></li>
+          <li><a href="#/team" data-route="/team">Team &amp; Declaration</a></li>
+          <li><a href="#/sources" data-route="/sources">Sources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <p class="status" id="status" role="status" aria-live="polite">Loading the project report&hellip;</p>
+    <div id="app"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>LDCW6113 Fundamentals of Digital Competence with Basic Programming &middot; Assignment 1 &middot; Trimester T2630</p>
+      <p>Content is taken from the group&rsquo;s Microsoft Whiteboard. See the <a href="#/sources">Sources</a> page for references.</p>
+    </div>
+  </footer>
+
+  <script>
+window.__DATA__ = {"sections": [{"id": 1, "order_no": 1, "title": "Issue Selection", "body": "[TO FILL: List the possible issues the group considered, from the Whiteboard.]\n\n[TO FILL: Summarise the discussion - how the group compared the options and what feedback was given.]\n\n[TO FILL: State the ONE issue the group agreed on, and why the group chose it.]\n\n[TO FILL: Confirm the issue sits under Theme 4: Empowering People (Learning, Health and Digital Inclusion).]"}, {"id": 2, "order_no": 2, "title": "Problem Identification", "body": "[TO FILL: Explain the problem the group identified.]\n\n[TO FILL: Explain why the problem matters.]\n\n[TO FILL: Identify who is affected - individuals, communities or groups.]"}, {"id": 3, "order_no": 3, "title": "Digital Inclusion and Exclusion", "body": "[TO FILL: Identify who may be left out of digital access in relation to this issue.]\n\n[TO FILL: List the barriers they face - for example cost, devices, connectivity, skills, language or accessibility.]\n\n[TO FILL: Explain how the proposed solution will include them rather than exclude them.]"}, {"id": 4, "order_no": 4, "title": "Information and Findings", "body": "[TO FILL: Record the key information the group found from its research.]\n\n[TO FILL: Add the supporting facts and the sources for them. Every source must also be listed on the Sources page.]"}, {"id": 5, "order_no": 5, "title": "Target Audience", "body": "[TO FILL: Describe the intended users of the solution.]\n\n[TO FILL: Explain their needs, challenges and current habits.]"}, {"id": 6, "order_no": 6, "title": "Technology and Solution", "body": "[TO FILL: List the technology-based solutions the group considered.]\n\n[TO FILL: Describe the solution the group selected and why it was chosen over the alternatives.]\n\n[TO FILL: Describe the key features of the solution.]\n\n[TO FILL: Explain the benefits for the target audience.]"}, {"id": 7, "order_no": 7, "title": "Digital Presence Planning", "body": "[TO FILL: Explain the purpose of the website and how it will communicate the solution to the target audience.]\n\n[TO FILL: Describe the platform, content plan, tone, visual style and accessibility decisions.]"}, {"id": 8, "order_no": 8, "title": "Final Direction", "body": "[TO FILL: Plan title.]\n\n[TO FILL: The problem, in one or two sentences.]\n\n[TO FILL: The target audience.]\n\n[TO FILL: The proposed solution.]"}], "members": [{"id": 1, "full_name": "[TO FILL: Full name]", "student_id": "[TO FILL: Student ID]", "photo_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMzIwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbGFjZWhvbGRlciBwaG90b2dyYXBoIj4KICA8cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgZmlsbD0iI2U3ZWZlOSIvPgogIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjEyMiIgcj0iNTYiIGZpbGw9IiM5ZGI4YWEiLz4KICA8cGF0aCBkPSJNNTYgMjk2YzAtNjEgNDctMTA0IDEwNC0xMDRzMTA0IDQzIDEwNCAxMDR6IiBmaWxsPSIjOWRiOGFhIi8+CiAgPHRleHQgeD0iMTYwIiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFkM2EzMCI+UEhPVE88L3RleHQ+Cjwvc3ZnPgo=", "assigned_tasks": "[TO FILL: Assigned tasks]", "contribution": "[TO FILL: Individual contribution write-up]"}, {"id": 2, "full_name": "[TO FILL: Full name]", "student_id": "[TO FILL: Student ID]", "photo_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMzIwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbGFjZWhvbGRlciBwaG90b2dyYXBoIj4KICA8cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgZmlsbD0iI2U3ZWZlOSIvPgogIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjEyMiIgcj0iNTYiIGZpbGw9IiM5ZGI4YWEiLz4KICA8cGF0aCBkPSJNNTYgMjk2YzAtNjEgNDctMTA0IDEwNC0xMDRzMTA0IDQzIDEwNCAxMDR6IiBmaWxsPSIjOWRiOGFhIi8+CiAgPHRleHQgeD0iMTYwIiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFkM2EzMCI+UEhPVE88L3RleHQ+Cjwvc3ZnPgo=", "assigned_tasks": "[TO FILL: Assigned tasks]", "contribution": "[TO FILL: Individual contribution write-up]"}, {"id": 3, "full_name": "[TO FILL: Full name]", "student_id": "[TO FILL: Student ID]", "photo_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMzIwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbGFjZWhvbGRlciBwaG90b2dyYXBoIj4KICA8cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgZmlsbD0iI2U3ZWZlOSIvPgogIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjEyMiIgcj0iNTYiIGZpbGw9IiM5ZGI4YWEiLz4KICA8cGF0aCBkPSJNNTYgMjk2YzAtNjEgNDctMTA0IDEwNC0xMDRzMTA0IDQzIDEwNCAxMDR6IiBmaWxsPSIjOWRiOGFhIi8+CiAgPHRleHQgeD0iMTYwIiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFkM2EzMCI+UEhPVE88L3RleHQ+Cjwvc3ZnPgo=", "assigned_tasks": "[TO FILL: Assigned tasks]", "contribution": "[TO FILL: Individual contribution write-up]"}, {"id": 4, "full_name": "[TO FILL: Full name]", "student_id": "[TO FILL: Student ID]", "photo_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMzIwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbGFjZWhvbGRlciBwaG90b2dyYXBoIj4KICA8cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgZmlsbD0iI2U3ZWZlOSIvPgogIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjEyMiIgcj0iNTYiIGZpbGw9IiM5ZGI4YWEiLz4KICA8cGF0aCBkPSJNNTYgMjk2YzAtNjEgNDctMTA0IDEwNC0xMDRzMTA0IDQzIDEwNCAxMDR6IiBmaWxsPSIjOWRiOGFhIi8+CiAgPHRleHQgeD0iMTYwIiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFkM2EzMCI+UEhPVE88L3RleHQ+Cjwvc3ZnPgo=", "assigned_tasks": "[TO FILL: Assigned tasks]", "contribution": "[TO FILL: Individual contribution write-up]"}, {"id": 5, "full_name": "[TO FILL: Full name]", "student_id": "[TO FILL: Student ID]", "photo_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMzIwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbGFjZWhvbGRlciBwaG90b2dyYXBoIj4KICA8cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgZmlsbD0iI2U3ZWZlOSIvPgogIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjEyMiIgcj0iNTYiIGZpbGw9IiM5ZGI4YWEiLz4KICA8cGF0aCBkPSJNNTYgMjk2YzAtNjEgNDctMTA0IDEwNC0xMDRzMTA0IDQzIDEwNCAxMDR6IiBmaWxsPSIjOWRiOGFhIi8+CiAgPHRleHQgeD0iMTYwIiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFkM2EzMCI+UEhPVE88L3RleHQ+Cjwvc3ZnPgo=", "assigned_tasks": "[TO FILL: Assigned tasks]", "contribution": "[TO FILL: Individual contribution write-up]"}, {"id": 6, "full_name": "[TO FILL: Full name]", "student_id": "[TO FILL: Student ID]", "photo_url": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMzIwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQbGFjZWhvbGRlciBwaG90b2dyYXBoIj4KICA8cmVjdCB3aWR0aD0iMzIwIiBoZWlnaHQ9IjMyMCIgZmlsbD0iI2U3ZWZlOSIvPgogIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjEyMiIgcj0iNTYiIGZpbGw9IiM5ZGI4YWEiLz4KICA8cGF0aCBkPSJNNTYgMjk2YzAtNjEgNDctMTA0IDEwNC0xMDRzMTA0IDQzIDEwNCAxMDR6IiBmaWxsPSIjOWRiOGFhIi8+CiAgPHRleHQgeD0iMTYwIiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFkM2EzMCI+UEhPVE88L3RleHQ+Cjwvc3ZnPgo=", "assigned_tasks": "[TO FILL: Assigned tasks]", "contribution": "[TO FILL: Individual contribution write-up]"}], "sources": [{"id": 1, "section_id": 4, "title": "[TO FILL: Source title]", "author": "[TO FILL: Author or organisation]", "url": "[TO FILL: https://...]", "accessed_date": "[TO FILL: Day Month Year]"}]};
+</script>
+<script>
+// LDCW6113 Assignment 1 - frontend
+// Loads all content from the read-only API (backed by Cloudflare D1)
+// and renders it with hash-based navigation.
+
+const state = {
+  sections: [],
+  members: [],
+  sources: [],
+};
+
+const app = document.getElementById('app');
+const statusEl = document.getElementById('status');
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+// Turn "[TO FILL: ...]" markers into visible, highlighted placeholders.
+function markMissing(text) {
+  return escapeHtml(text)
+    .replace(/\[TO FILL[^\]]*\]/g, (match) => `<span class="missing">${match}<\/span>`);
+}
+
+function paragraphs(text) {
+  return String(text ?? '')
+    .split(/\n\s*\n/)
+    .map((block) => block.trim())
+    .filter(Boolean)
+    .map((block) => `<p>${markMissing(block).replaceAll('\n', '<br>')}<\/p>`)
+    .join('');
+}
+
+function linkify(url) {
+  const safe = escapeHtml(url);
+  if (/^https?:\/\//i.test(url)) {
+    return `<a href="${safe}" target="_blank" rel="noopener noreferrer">${safe}<\/a>`;
+  }
+  return safe;
+}
+
+function sectionTitle(orderNo) {
+  const found = state.sections.find((s) => s.order_no === Number(orderNo));
+  return found ? found.title : `Section ${orderNo}`;
+}
+
+function renderHome() {
+  const finalDirection = state.sections.find((s) => s.order_no === 8);
+
+  const heroTitle = finalDirection
+    ? markMissing(finalDirection.body.split(/\n\s*\n/)[0] || '')
+    : 'Final direction not yet added';
+
+  const cards = state.sections
+    .map(
+      (s) => `
+      <li class="card link-card">
+        <a href="#/findings/${s.order_no}">
+          <span class="num" aria-hidden="true">${s.order_no}<\/span>
+          <span class="card-title">${escapeHtml(s.title)}<\/span>
+        <\/a>
+      <\/li>`
+    )
+    .join('');
+
+  return `
+    <section class="hero" aria-labelledby="hero-heading">
+      <p class="eyebrow">Theme 4 &middot; Empowering People: Learning, Health and Digital Inclusion<\/p>
+      <h1 id="hero-heading" class="hero-title">${heroTitle}<\/h1>
+      <p class="lede">This website is the group&rsquo;s online project report for LDCW6113 Assignment 1. It presents the issue, the findings, the proposed technology-based solution and the plan for reaching the target audience.<\/p>
+    <\/section>
+
+    <section aria-labelledby="glance-heading" class="block">
+      <h2 id="glance-heading">Project at a glance<\/h2>
+      <p>The eight brainstorming components from the group&rsquo;s Microsoft Whiteboard are presented on the <a href="#/findings">Findings<\/a> page.<\/p>
+      <ol class="card-grid">${cards}<\/ol>
+    <\/section>
+
+    <section aria-labelledby="final-heading" class="block final-direction">
+      <h2 id="final-heading">Final direction<\/h2>
+      ${finalDirection ? paragraphs(finalDirection.body) : '<p>[TO FILL: Final direction]<\/p>'}
+    <\/section>
+  `;
+}
+
+function renderFindings() {
+  const cards = state.sections
+    .map(
+      (s) => `
+      <li class="card link-card">
+        <a href="#/findings/${s.order_no}">
+          <span class="num" aria-hidden="true">${s.order_no}<\/span>
+          <span class="card-title">${escapeHtml(s.title)}<\/span>
+        <\/a>
+      <\/li>`
+    )
+    .join('');
+
+  return `
+    <header class="page-head">
+      <h1>Project findings<\/h1>
+      <p>All eight components from the group&rsquo;s Microsoft Whiteboard brainstorming. Choose a section to open it.<\/p>
+    <\/header>
+    <ol class="card-grid">${cards}<\/ol>
+  `;
+}
+
+function renderSection(orderNo) {
+  const section = state.sections.find((s) => s.order_no === Number(orderNo));
+  if (!section) {
+    return `
+      <header class="page-head">
+        <h1>Section not found<\/h1>
+        <p>That section does not exist. <a href="#/findings">See all project findings<\/a>.<\/p>
+      <\/header>`;
+  }
+
+  const index = state.sections.findIndex((s) => s.order_no === section.order_no);
+  const prev = state.sections[index - 1];
+  const next = state.sections[index + 1];
+
+  const pager = (item, dir) =>
+    item
+      ? `<a class="pager-link" href="#/findings/${item.order_no}" rel="${dir}">
+           <span class="pager-dir">${dir === 'prev' ? '&larr; Previous' : 'Next &rarr;'}<\/span>
+           <span class="pager-title">${escapeHtml(item.title)}<\/span>
+         <\/a>`
+      : '<span><\/span>';
+
+  return `
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="#/findings">&larr; All project findings<\/a>
+    <\/nav>
+    <article class="section-card" aria-labelledby="section-heading">
+      <div class="section-head">
+        <span class="num" aria-hidden="true">${section.order_no}<\/span>
+        <h1 id="section-heading">${escapeHtml(section.title)}<\/h1>
+      <\/div>
+      <div class="section-body">${paragraphs(section.body)}<\/div>
+    <\/article>
+    <nav class="pager" aria-label="Section navigation">
+      ${pager(prev, 'prev')}
+      ${pager(next, 'next')}
+    <\/nav>
+  `;
+}
+
+function renderTeam() {
+  const cards = state.members
+    .map((m) => {
+      const name = escapeHtml(m.full_name);
+      return `
+      <article class="member-card" aria-labelledby="member-${m.id}">
+        <img class="member-photo" src="${escapeHtml(m.photo_url)}" alt="Photograph of ${name}" width="320" height="320" loading="lazy">
+        <div class="member-body">
+          <h2 id="member-${m.id}">${name}<\/h2>
+          <p class="meta"><span class="label">Student ID:<\/span> <span class="mono">${escapeHtml(m.student_id)}<\/span><\/p>
+          <h3>Assigned tasks<\/h3>
+          <p>${markMissing(m.assigned_tasks)}<\/p>
+          <h3>Individual contribution<\/h3>
+          <p>${markMissing(m.contribution)}<\/p>
+        <\/div>
+      <\/article>`;
+    })
+    .join('');
+
+  return `
+    <header class="page-head">
+      <h1>Team members and individual declaration<\/h1>
+      <p>Each member&rsquo;s full name, photograph, student ID number, assigned tasks and individual contribution.<\/p>
+    <\/header>
+    <div class="member-grid">${cards || '<p>[TO FILL: Team members]<\/p>'}<\/div>
+  `;
+}
+
+function renderSources() {
+  const rows = state.sources
+    .map(
+      (s) => `
+      <tr>
+        <td data-label="Section">${escapeHtml(sectionTitle(s.section_id))}<\/td>
+        <td data-label="Title">${markMissing(s.title)}<\/td>
+        <td data-label="Author">${markMissing(s.author)}<\/td>
+        <td data-label="Link">${linkify(s.url)}<\/td>
+        <td data-label="Accessed">${markMissing(s.accessed_date)}<\/td>
+      <\/tr>`
+    )
+    .join('');
+
+  return `
+    <header class="page-head">
+      <h1>Sources<\/h1>
+      <p>Every source used in the project findings, with the author, link and the date it was accessed.<\/p>
+    <\/header>
+    ${
+      state.sources.length
+        ? `<div class="table-wrap">
+            <table class="sources-table">
+              <thead>
+                <tr>
+                  <th scope="col">Section<\/th>
+                  <th scope="col">Title<\/th>
+                  <th scope="col">Author<\/th>
+                  <th scope="col">Link<\/th>
+                  <th scope="col">Accessed<\/th>
+                <\/tr>
+              <\/thead>
+              <tbody>${rows}<\/tbody>
+            <\/table>
+          <\/div>`
+        : '<p>[TO FILL: Sources]<\/p>'
+    }
+  `;
+}
+
+const routes = {
+  '/': { render: renderHome, title: 'Home', nav: '/' },
+  '/findings': { render: renderFindings, title: 'Project findings', nav: '/findings' },
+  '/team': { render: renderTeam, title: 'Team and declaration', nav: '/team' },
+  '/sources': { render: renderSources, title: 'Sources', nav: '/sources' },
+};
+
+// Returns { base, param } e.g. "#/findings/3" -> { base: '/findings/3', nav: '/findings', section: 3 }
+function parseHash() {
+  const hash = (window.location.hash.replace(/^#/, '') || '/').split('?')[0];
+  const sectionMatch = hash.match(/^\/findings\/(\d+)$/);
+  if (sectionMatch) {
+    return { base: hash, nav: '/findings', section: Number(sectionMatch[1]) };
+  }
+  if (routes[hash]) return { base: hash, nav: hash, section: null };
+  return { base: '/', nav: '/', section: null };
+}
+
+function render(preserveFocus = false) {
+  const route = parseHash();
+  const view = routes[route.nav];
+  const section = state.sections.find((s) => s.order_no === route.section);
+
+  app.innerHTML = route.section
+    ? renderSection(route.section)
+    : view.render();
+
+  const label = route.section && section ? `${section.order_no}. ${section.title}` : view.title;
+  document.title = `${label} · LDCW6113 Assignment 1`;
+
+  document.querySelectorAll('#nav-list a').forEach((a) => {
+    if (a.dataset.route === route.nav) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+
+  if (preserveFocus) {
+    const heading = app.querySelector('h1');
+    if (heading) {
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+    }
+  }
+}
+
+window.addEventListener('hashchange', () => {
+  render(true);
+  window.scrollTo(0, 0);
+});
+
+async function getJson(url) {
+  const res = await fetch(url, { headers: { accept: 'application/json' } });
+  if (!res.ok) throw new Error(`${url} returned ${res.status}`);
+  return res.json();
+}
+
+async function init() {
+  try {
+    if (window.__DATA__) {
+      // Standalone preview.html: data is embedded in the page, no server needed.
+      state.sections = window.__DATA__.sections || [];
+      state.members = window.__DATA__.members || [];
+      state.sources = window.__DATA__.sources || [];
+      statusEl.hidden = true;
+      render(false);
+      return;
+    }
+
+    const [sectionsRes, membersRes, sourcesRes] = await Promise.all([
+      getJson('/api/sections'),
+      getJson('/api/members'),
+      getJson('/api/sources'),
+    ]);
+    state.sections = sectionsRes.sections || [];
+    state.members = membersRes.members || [];
+    state.sources = sourcesRes.sources || [];
+    statusEl.hidden = true;
+    render(false);
+  } catch (err) {
+    statusEl.textContent =
+      'Sorry, the project content could not be loaded from the database right now. Please try again later.';
+    statusEl.classList.add('error');
+    console.error(err);
+  }
+}
+
+init();
+
+</script>
+</body>
+</html>

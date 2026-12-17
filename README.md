@@ -2,6 +2,22 @@
 
 A basic, working template for the group's online project report.
 
+## Quick start (simplest — nothing to install)
+
+**Double-click `preview.html`.** It opens in any browser and the whole site
+works offline: Home, all 8 findings pages, Team & Declaration, Sources.
+No Python, no Node, no internet connection needed.
+
+`preview.html` is generated from the site's own files + data, so it shows the
+same content as the full local server. Regenerate it after editing `seed.sql`
+(see *Rebuild the stand-alone preview* below).
+
+| To do this | Do that |
+|---|---|
+| Just look at the site | double-click `preview.html` |
+| Preview with the live local database | double-click `start-local.cmd` (needs Python) |
+| Change content | edit `seed.sql`, then `reset-db.cmd`, then rebuild `preview.html` |
+
 - **Frontend:** `public/` (HTML, CSS, JS — plain files, no framework)
 - **API:** `src/index.js` (Cloudflare Worker, read-only JSON from D1)
 - **Database:** Cloudflare D1 (`schema.sql` + `seed.sql`)
@@ -26,6 +42,8 @@ in yellow so nothing is missed before submission.
 ## Files
 
 ```
+preview.html     Stand-alone single-file site — double-click, works offline, no installs
+tools/build_preview.py  Regenerates preview.html from the site + database
 local/server.py  Local preview server (Python stdlib + SQLite) - no Cloudflare needed
 local/site.db    Local SQLite database, built from schema.sql + seed.sql
 start-local.cmd  Double-click to run the site locally on http://127.0.0.1:8787
@@ -53,6 +71,16 @@ Open http://127.0.0.1:8787
 The local server serves `public/` and the same read-only `/api/*` endpoints,
 reading from `local/site.db` (SQLite). Edit content in `seed.sql`, then run
 `reset-db.cmd` to rebuild the database. `reset-db.cmd` replaces `local/site.db`.
+
+## Rebuild the stand-alone preview
+
+After editing `seed.sql`:
+
+```cmd
+reset-db.cmd
+python tools\build_preview.py
+```
+`preview.html` is overwritten with the fresh content.
 
 ## Local development with wrangler (optional, needs Cloudflare CLI)
 

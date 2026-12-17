@@ -1,0 +1,14 @@
+{
+  "name": "ldcw6113-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LDCW6113 Assignment 1 project website (beta template)",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build:preview": "python tools/build_preview.py"
+  },
+  "devDependencies": {
+    "wrangler": "^4.175.0"
+  }
+}

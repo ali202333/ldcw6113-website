@@ -274,6 +274,16 @@ async function getJson(url) {
 
 async function init() {
   try {
+    if (window.__DATA__) {
+      // Standalone preview.html: data is embedded in the page, no server needed.
+      state.sections = window.__DATA__.sections || [];
+      state.members = window.__DATA__.members || [];
+      state.sources = window.__DATA__.sources || [];
+      statusEl.hidden = true;
+      render(false);
+      return;
+    }
+
     const [sectionsRes, membersRes, sourcesRes] = await Promise.all([
       getJson('/api/sections'),
       getJson('/api/members'),
