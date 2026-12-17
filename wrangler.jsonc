@@ -1,0 +1,19 @@
+// Cloudflare Worker + static assets + D1 configuration
+// Replace database_id with the id printed by: wrangler d1 create ldcw6113_db
+{
+  "name": "ldcw6113-project",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-24",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ldcw6113_db",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+}
