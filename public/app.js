@@ -48,11 +48,19 @@ function sectionTitle(orderNo) {
   return found ? found.title : `Section ${orderNo}`;
 }
 
+function projectTitle() {
+  const finalDirection = state.sections.find((s) => s.order_no === 8);
+  const firstBlock = finalDirection ? String(finalDirection.body || '').split(/\n\s*\n/)[0] || '' : '';
+  const title = firstBlock.replace(/^Project Title:\s*/i, '').trim();
+  return title && !/^\[TO FILL/i.test(title) ? title : '';
+}
+
 function renderHome() {
   const finalDirection = state.sections.find((s) => s.order_no === 8);
 
+  const firstBlock = finalDirection ? String(finalDirection.body || '').split(/\n\s*\n/)[0] || '' : '';
   const heroTitle = finalDirection
-    ? markMissing(finalDirection.body.split(/\n\s*\n/)[0] || '')
+    ? markMissing(firstBlock.replace(/^Project Title:\s*/i, ''))
     : 'Final direction not yet added';
 
   const cards = state.sections
@@ -245,7 +253,10 @@ function render(preserveFocus = false) {
     : view.render();
 
   const label = route.section && section ? `${section.order_no}. ${section.title}` : view.title;
-  document.title = `${label} · LDCW6113 Assignment 1`;
+  document.title = `${label} · ${projectTitle() || 'LDCW6113 Assignment 1'}`;
+
+  const brandTitle = document.querySelector('.brand-title');
+  if (brandTitle) brandTitle.textContent = projectTitle() || 'LDCW6113 Assignment 1';
 
   document.querySelectorAll('#nav-list a').forEach((a) => {
     if (a.dataset.route === route.nav) a.setAttribute('aria-current', 'page');
