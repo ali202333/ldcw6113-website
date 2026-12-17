@@ -64,6 +64,18 @@ wrangler dev --port 8787
 ```
 Open http://127.0.0.1:8787
 
+## Collaborating
+
+1. Clone the repo (or ask the owner to add you as a collaborator):
+   `git clone https://github.com/ali202333/ldcw6113-website.git`
+2. Create a branch for your change: `git checkout -b content/your-name`
+3. Edit content in `seed.sql` (each section is one `INSERT` row), then run
+   `reset-db.cmd` and check the site at http://127.0.0.1:8787
+4. Commit, push your branch and open a Pull Request on GitHub — or use an
+   Issue to claim a section before you write it.
+
+`local/site.db` is not in the repo (it is rebuilt from `seed.sql`).
+
 ## Deploy to Cloudflare
 
 ```cmd
